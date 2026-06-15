@@ -1,0 +1,9 @@
+# Paste into ~/.codex/config.toml
+# Replace the path with your checkout and supply your real token.
+
+[mcp_servers.worldcup]
+command = "/ABSOLUTE/PATH/TO/worldcup_mcp/target/release/worldcup-mcp"
+args = []
+
+[mcp_servers.worldcup.env]
+FOOTBALL_DATA_API_TOKEN = "your-token-here"

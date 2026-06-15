@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "worldcup": {
+      "command": "/ABSOLUTE/PATH/TO/worldcup_mcp/target/release/worldcup-mcp",
+      "args": [],
+      "env": {
+        "FOOTBALL_DATA_API_TOKEN": "${FOOTBALL_DATA_API_TOKEN}"
+      }
+    }
+  }
+}

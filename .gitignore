@@ -1,0 +1,7 @@
+/target
+**/*.rs.bk
+Cargo.lock.orig
+
+# Never commit secrets or local MCP config holding tokens.
+.env
+.mcp.json

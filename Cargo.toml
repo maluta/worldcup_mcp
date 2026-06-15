@@ -1,0 +1,42 @@
+[package]
+name = "worldcup-mcp"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Model Context Protocol (stdio) server exposing FIFA World Cup statistics from the football-data.org v4 API"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "worldcup-mcp"
+path = "src/main.rs"
+
+[dependencies]
+# Official Rust MCP SDK. `server` + `macros` give us the #[tool_router]/#[tool]
+# attribute macros; `transport-io` provides the stdio() transport.
+rmcp = { version = "1.7", features = ["server", "macros", "transport-io"] }
+
+# Async runtime. io-std is needed for the stdio transport, sync/time for the
+# rate limiter and cache.
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std", "sync", "time"] }
+
+# HTTP client. default-features disabled so we use rustls instead of native-tls.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Structured logging. We only ever write to stderr (stdout is the MCP stream).
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+thiserror = "2"
+anyhow = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "test-util"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
